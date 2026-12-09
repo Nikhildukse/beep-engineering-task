@@ -1,0 +1,9 @@
+- City matching now trims whitespace, ignores case, and normalizes the city aliases defined in jobfeed/feed.py.
+- Experience parsing now uses the lowest number stated in the experience text, so ranges such as 0-2 are handled correctly.
+- Roles containing fresher or intern are treated as zero years of experience.
+- Duplicate detection now compares company, title, and city case-insensitively after trimming and collapsing whitespace.
+- Returned job records contain normalized city names.
+- Added the requested search(jobs, city, role_contains, fresher_only) function.
+- Added a dependency-free GET /jobs HTTP endpoint with JSON responses and fresher_only query validation.
+- Search results are deduplicated and sorted newest first by the posted_on field.
+- No supplied tests or job records were changed; no third-party runtime dependencies were added.
